@@ -21,7 +21,7 @@ In commercial e-commerce environments, a Data Analyst cannot merely follow a gen
 
 I extended the project across five analytical dimensions:
 1. **Critical Edge-Case Auditing:** Investigated four vital domain nuances that standard pipelines overlook, successfully preserving **2,957 non-delivered operational order records**, **23,000 early-delivery items**, and **2,888 repeat buyers (R$ 890K in GMV revenue)**.
-2. **Modular Analytics Engineering:** Refactored one-off scripts into an installable Python package (`src/e_commerce_sales_analysis`) with connection pooling, automated chunked ingestion, Portuguese text normalization (`unidecode`), and a 23-test automated test suite (`pytest`) with GitHub Actions CI.
+2. **Modular Analytics Engineering:** Refactored one-off scripts into an installable Python package (`src/e_commerce_sales_analysis`) with connection pooling, automated chunked ingestion, Portuguese text normalization (`unidecode`), and a 25-test automated test suite (`pytest`) with GitHub Actions CI.
 3. **Advanced SQL Analytical Views & Queries (MySQL 8.0):** Engineered analytical views and standalone analytics scripts leveraging **Common Table Expressions (CTEs)**, **Window Functions (`ROW_NUMBER()`, `SUM() OVER ()`, `LAG()`)**, and conditional classification (`CASE WHEN`).
 4. **Customer & Merchant Diagnostics:** Built 6-month monthly cohort retention matrices, mapped the regional logistics divide, and quantified seller revenue concentration across 3,095 active merchants.
 5. **Columnar Star Schema for BI:** Transformed relational tables into an dimensional model exported to columnar **Parquet** files (`dim_*` and `fact_*`), eliminating Cartesian join risks and preparing the data for reporting.
@@ -171,7 +171,7 @@ brazilian-ecommerce-analytics/
 │   └── cleaning/
 │       ├── text.py            # unidecode Brazilian diacritic normalization
 │       └── transforms.py      # Route, delivery delay, and loyalty classification
-├── tests/                     # 23 automated tests (10 unit tests, 13 DB smoke tests)
+├── tests/                     # 25 automated tests (12 unit tests, 13 DB smoke tests)
 ├── .flake8                    # Flake8 linter configuration
 ├── pyproject.toml             # Modern package configuration (uv)
 └── README.md
@@ -203,10 +203,10 @@ brazilian-ecommerce-analytics/
 - [x] Initial relational database schema and DDL definitions with foreign keys.
 - [x] Batch ingestion pipeline with chunking and CLI management.
 - [x] Comprehensive data cleaning pipeline in `notebook/01_eda_and_cleaning.ipynb` with 7 Parquet exports.
-- [x] Automated test suite (23 tests: 10 non-DB unit tests, 13 DB smoke tests) with GitHub Actions CI.
+- [x] Automated test suite (25 tests: 12 non-DB unit tests, 13 DB smoke tests) with GitHub Actions CI.
 - [x] Analytical SQL views (`vw_order_fulfillment`, `vw_customer_rfm`, `vw_sales_master`).
 - [x] 5 Deep-dive analytics SQL queries (MoM growth, cohort retention, state logistics, seller Pareto, repeat buyer AOV).
-- [ ] Connect Power BI Desktop to the Parquet files for interactive executive reporting.
+- [x] Connect Power BI Desktop to the Parquet files for interactive executive reporting (4-page `.pbix` hosted on [Google Drive](https://drive.google.com/drive/folders/1iOYZ7cEFiwEuk6G9I05ev7sRdD0DBiFi?usp=sharing)).
 
 ---
 

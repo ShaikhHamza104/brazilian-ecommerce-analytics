@@ -6,7 +6,15 @@
 -- Domain: Marketplace Operations & Merchant Health Analytics
 -- =====================================================================
 
-WITH seller_orders AS (
+WITH order_reviews_deduped AS (
+    -- 0. Average review score per order so multiple reviews never duplicate line items
+    SELECT
+        order_id,
+        AVG(review_score) AS order_review_score
+    FROM olist_order_reviews
+    GROUP BY order_id
+),
+seller_orders AS (
     -- 1. Gather all valid item-level transactions joined with order timestamps
     SELECT 
         oi.seller_id,
@@ -23,11 +31,11 @@ WITH seller_orders AS (
         END AS is_late_dispatch,
         -- Carrier dispatch turnaround in days
         TIMESTAMPDIFF(HOUR, o.order_purchase_timestamp, o.order_delivered_carrier_date) / 24.0 AS dispatch_turnaround_days,
-        r.review_score
+        r.order_review_score AS review_score
     FROM olist_order_items oi
     INNER JOIN olist_orders o 
         ON oi.order_id = o.order_id
-    LEFT JOIN olist_order_reviews r 
+    LEFT JOIN order_reviews_deduped r 
         ON oi.order_id = r.order_id
     WHERE o.order_status NOT IN ('canceled', 'unavailable')
 ),

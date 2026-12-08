@@ -27,7 +27,7 @@ DB_PASSWORD = os.getenv("DB_PASSWORD", "")
 DB_HOST = os.getenv("DB_HOST", "localhost")
 DB_PORT = int(os.getenv("DB_PORT", "3306"))
 DB_NAME = os.getenv("DB_NAME", "")
-DB_SSL_CA = os.getenv("DB_SSL_CA", "")
+DB_SSL_CA = os.getenv("DB_SSL_CA") or os.getenv("DB_SSL_CA_PATH", "")
 
 
 def get_db_url() -> str:

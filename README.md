@@ -4,12 +4,14 @@
 [![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com/)
 [![Data Modeling](https://img.shields.io/badge/Architecture-Star_Schema_Parquet-00D4C4)](data/processed/)
-[![Tests](https://img.shields.io/badge/Tests-19_Passed-brightgreen)](tests/)
+[![Tests](https://img.shields.io/badge/Tests-12_Unit_%2F_25_Total-brightgreen)](tests/)
 
 > **Executive-facing data analytics and business intelligence project analyzing ~100,000 real-world e-commerce orders from Olist Brazil.**
 > Designed for rapid recruiter & stakeholder review: from raw transactional data to actionable executive dashboards.
 
-**Quick Links:** [📊 Download Dashboard (.pbix)](powerbi/Brazilian%20E-commerce%20Data%20Analysis.pbix) · [☁️ View on Google Drive](https://drive.google.com/drive/folders/1iOYZ7cEFiwEuk6G9I05ev7sRdD0DBiFi?usp=sharing) · [💻 Production SQL](sql/analytics/) · [📓 Python Cleaning & Modeling](notebook/01_eda_and_cleaning.ipynb)
+**Quick Links:** [📊 Starter Dashboard (.pbix)](powerbi/Brazilian%20E-commerce%20Data%20Analysis.pbix) · [☁️ Full 4-Page .pbix (Google Drive)](https://drive.google.com/drive/folders/1iOYZ7cEFiwEuk6G9I05ev7sRdD0DBiFi?usp=sharing) · [💻 Production SQL](sql/analytics/) · [📓 Python Cleaning & Modeling](notebook/01_eda_and_cleaning.ipynb)
+
+> *Note: GitHub holds a lightweight starter `.pbix` (Pages 1–2) and high-res screenshots of all 4 pages below; the complete 4-page interactive `.pbix` file is hosted on [Google Drive](https://drive.google.com/drive/folders/1iOYZ7cEFiwEuk6G9I05ev7sRdD0DBiFi?usp=sharing) since large Power BI binaries cannot be previewed in-browser.*
 
 ---
 
@@ -104,7 +106,7 @@ Source Data (9 Raw CSVs)
 
 | Layer | Tools & Technologies | Key Deliverables |
 |---|---|---|
-| **Data Cleaning & Pipeline** | Python 3.11, Pandas, SQLAlchemy, PyArrow, `unidecode` | Automated ingestion, UTF-8 normalization, 19 passing unit tests (`pytest`) |
+| **Data Cleaning & Pipeline** | Python 3.11, Pandas, SQLAlchemy, PyArrow, `unidecode` | Automated ingestion, UTF-8 normalization, automated `pytest` suite (`12` unit + `13` DB tests) |
 | **Relational & SQL Layer** | MySQL 8.0, CTEs, Window Functions (`LAG`, `ROW_NUMBER`, `SUM OVER`) | 3 Production Views (`sql/views/`), 5 Advanced Analytical Scripts (`sql/analytics/`) |
 | **Dimensional Modeling** | Star Schema (Parquet) | 5 Dimension tables (`dim_*`), 2 Fact tables (`fact_*`) |
 | **Business Intelligence** | Power BI Desktop, DAX | 4 interactive pages, dedicated Calendar dimension, Pareto & Basket Lift analytics |
@@ -149,7 +151,7 @@ uv sync
 uv run pytest -v tests
 ```
 
-- **Open Dashboard:** Double click [`powerbi/Brazilian E-commerce Data Analysis.pbix`](powerbi/Brazilian%20E-commerce%20Data%20Analysis.pbix) in Power BI Desktop or download via [Google Drive](https://drive.google.com/drive/folders/1iOYZ7cEFiwEuk6G9I05ev7sRdD0DBiFi?usp=sharing).
+- **Open Dashboard:** Download the full 4-page interactive `.pbix` from [Google Drive](https://drive.google.com/drive/folders/1iOYZ7cEFiwEuk6G9I05ev7sRdD0DBiFi?usp=sharing) or open the starter file [`powerbi/Brazilian E-commerce Data Analysis.pbix`](powerbi/Brazilian%20E-commerce%20Data%20Analysis.pbix) in Power BI Desktop.
 
 ---
 
